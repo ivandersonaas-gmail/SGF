@@ -28,5 +28,46 @@
 
     buscarDados()
   </script>
+
+  <!DOCTYPE html>
+<html>
+<head>
+  <title>SGF - Supabase Conectado</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+</head>
+<body>
+  <h1>SGF - Sistema Conectado ao Supabase</h1>
+  <p>Dados da tabela:</p>
+  <div id="resultado"></div>
+
+  <script>
+    // Conexão com seu projeto Supabase
+    const supabase = supabase.createClient(
+      'https://oaflhxqwhphoiogwfrkg.supabase.co',
+      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9hZmxoeHF3aHBob2lvZ3dmcmtnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM4MjkwMjQsImV4cCI6MjA3OTQwNTAyNH0.iozZ0wbahvRos2PmmfjXIYzK3Pb6M-YgFOGU98SGHq4'
+    )
+
+    // Buscar dados da tabela (troque 'usuarios' pelo nome real da sua tabela)
+    async function buscarDados() {
+      const { data, error } = await supabase
+        .from('usuarios') // troque pelo nome da sua tabela
+        .select('*')
+
+      const resultado = document.getElementById('resultado')
+
+      if (error) {
+        resultado.textContent = 'Erro ao buscar dados: ' + error.message
+      } else {
+        resultado.innerHTML = '<ul>' + data.map(item =>
+          `<li>${item.nome} - ${item.email} - ${item.telefone}</li>`
+        ).join('') + '</ul>'
+      }
+    }
+
+    buscarDados()
+  </script>
+</body>
+</html>
+  
 </body>
 </html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SGF Supabase</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+</head>
+<body>
+  <h1>Bem-vindo ao SGF</h1>
+  <div id="resultado"></div>
+
+  <script>
+    const supabase = supabase.createClient(
+      'https://SEU-PROJETO.supabase.co',
+      'SUA-CHAVE-ANON'
+    )
+
+    async function buscarDados() {
+      const { data, error } = await supabase
+        .from('sua_tabela')
+        .select('*')
+
+      if (error) {
+        document.getElementById('resultado').innerText = 'Erro: ' + error.message
+      } else {
+        document.getElementById('resultado').innerText = JSON.stringify(data, null, 2)
+      }
+    }
+
+    buscarDados()
+  </script>
+</body>
+</html>
